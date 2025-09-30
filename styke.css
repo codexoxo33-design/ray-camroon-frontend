@@ -1,0 +1,67 @@
+/* ================================================================== */
+/* START: NEW 3D BUTTON STYLES (इस कोड को कॉपी करें) */
+/* ================================================================== */
+
+.nav-links .nav-link-item {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 600;
+    padding: 12px 20px; /* थोड़ा बड़ा पैडिंग बेहतर टच के लिए */
+    border-radius: 12px; /* गोल कोने */
+    transition: all 0.2s ease-in-out;
+    position: relative;
+    white-space: nowrap;
+    background: var(--bg); /* बैकग्राउंड कलर */
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    /* मुख्य 3D इफ़ेक्ट के लिए बॉक्स-शैडो */
+    box-shadow: 5px 5px 10px #d9dce1,
+                -5px -5px 10px #ffffff;
+}
+
+.nav-links .nav-link-item:hover {
+    color: var(--brand-blue);
+    /* हॉवर पर थोड़ा स्केल-अप इफ़ेक्ट */
+    transform: scale(1.05);
+}
+
+.nav-links .nav-link-item:active {
+    /* क्लिक करने पर अंदर की ओर दबने वाला इफ़ेक्ट */
+    transform: scale(0.95);
+    box-shadow: inset 5px 5px 10px #d9dce1,
+                inset -5px -5px 10px #ffffff;
+}
+
+/* Call-to-Action (CTA) बटन के लिए खास स्टाइल */
+.nav-links .nav-link-item.cta {
+    background: var(--brand-orange);
+    color: white;
+    font-weight: 700;
+    /* CTA बटन के लिए गहरा 3D इफ़ेक्ट */
+    box-shadow: 5px 5px 15px #f9731666,
+                -5px -5px 15px #ffab70;
+    border: none;
+}
+
+.nav-links .nav-link-item.cta:hover {
+    background: var(--accent-hover);
+    color: white;
+    transform: scale(1.05) translateY(-2px); /* हॉवर पर थोड़ा ऊपर उठेगा */
+    box-shadow: 8px 8px 20px #f9731677,
+                -8px -8px 20px #ffab70;
+}
+
+.nav-links .nav-link-item.cta:active {
+    /* CTA बटन के लिए क्लिक इफ़ेक्ट */
+    transform: scale(0.95);
+    box-shadow: inset 5px 5px 10px #d86414,
+                inset -5px -5px 10px #ff8228;
+}
+
+/* आइकन वाले लिंक (कार्ट/विशलिस्ट) के लिए स्टाइल */
+.nav-links .nav-link-item i {
+    margin-right: 5px;
+}
+
+/* ================================================================== */
+/* END: NEW 3D BUTTON STYLES (यहां तक कॉपी करें) */
+/* ================================================================== */

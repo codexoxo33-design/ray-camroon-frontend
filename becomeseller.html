@@ -1,0 +1,235 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MarketX — Sign in / Sign up</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <meta name="description" content="Attractive Sign in / Sign up Landing page — ready to run (pure HTML/CSS/JS)">  <style>
+    :root{--bg1:#0f172a;--bg2:#061226;--accent:#7c3aed;--accent2:#06b6d4;--glass:rgba(255,255,255,0.06);--muted:rgba(255,255,255,0.65)}
+    *{box-sizing:border-box}html,body{height:100%;margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.12), transparent), linear-gradient(180deg,var(--bg1),var(--bg2));color:#e6eef8}
+    .container{min-height:100vh;display:grid;grid-template-columns:1fr;place-items:center;padding:40px}
+    .card{width:100%;max-width:980px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:18px;padding:20px;display:grid;grid-template-columns:1fr 420px;gap:20px;align-items:center;box-shadow:0 10px 30px rgba(2,6,23,0.6);backdrop-filter: blur(8px);border:1px solid rgba(255,255,255,0.04)}
+
+    /* Left - hero */
+    .hero{padding:36px}
+    .logo{display:flex;gap:12px;align-items:center}
+    .logo .mark{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));font-weight:800;color:white}
+    .logo h1{font-size:18px;margin:0}
+    .hero h2{font-size:34px;margin:18px 0 8px;line-height:1.02}
+    .hero p{margin:0;color:var(--muted);font-size:15px}
+    .features{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+    .pill{padding:10px 12px;border-radius:12px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));font-size:13px;border:1px solid rgba(255,255,255,0.03)}
+
+    /* Right - form card */
+    .auth{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:28px;border-radius:14px}
+    .tabs{display:flex;background:transparent;border-radius:10px;overflow:hidden;margin-bottom:14px}
+    .tab{flex:1;padding:10px 12px;text-align:center;cursor:pointer;font-weight:600;border-radius:10px}
+    .tab.active{background:linear-gradient(90deg, rgba(124,58,237,0.12), rgba(6,182,212,0.06));box-shadow:inset 0 -2px 10px rgba(0,0,0,0.3);}
+
+    form{display:flex;flex-direction:column;gap:12px}
+    .field{position:relative}
+    label{position:absolute;left:12px;top:10px;font-size:13px;pointer-events:none;color:var(--muted);transition:all .16s ease}
+    input{width:100%;padding:14px 12px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:inherit;font-size:15px}
+    input:focus{outline:none;border-color:rgba(124,58,237,0.6);box-shadow:0 6px 22px rgba(124,58,237,0.06)}
+    input:not(:placeholder-shown)+label,input:not(:focus)+label{transform:translateY(-34px);font-size:12px;opacity:0.95}
+
+    .row{display:flex;gap:10px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent2));color:white;font-weight:700;border:none;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+    .muted{color:var(--muted);font-size:13px}
+
+    .socials{display:flex;gap:8px;margin-top:6px}
+    .social{flex:1;padding:10px;border-radius:10px;text-align:center;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);cursor:pointer}
+
+    /* password strength */
+    .pw-strength{height:8px;border-radius:6px;background:rgba(255,255,255,0.04);overflow:hidden}
+    .pw-bar{height:100%;width:0%;background:linear-gradient(90deg,#ef4444,#f59e0b,#10b981);transition:width .25s ease}
+
+    /* small screens */
+    @media (max-width:880px){
+      .card{grid-template-columns:1fr;max-width:920px}
+      .hero h2{font-size:28px}
+      .auth{order:1}
+      .hero{order:2}
+    }
+
+    /* little animations */
+    .floating{animation:float 6s ease-in-out infinite}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+
+    .glow{position:relative}
+    .glow:after{content:'';position:absolute;inset:-40px;background:radial-gradient(400px 120px at 10% 0%, rgba(124,58,237,0.06), transparent);z-index:-1}
+
+    /* tiny helper */
+    .small{font-size:13px}
+    .center{display:flex;align-items:center;justify-content:center}
+
+    /* Fancy animated gradient underline for CTA */
+    .hero-cta{display:inline-block;margin-top:20px;padding:8px 14px;border-radius:999px;background:linear-gradient(90deg, rgba(124,58,237,0.12), rgba(6,182,212,0.06));border:1px solid rgba(255,255,255,0.04);cursor:default}
+  </style></head>
+<body>
+  <div class="container">
+    <div class="card"><div class="hero">
+    <div class="logo">
+      <div class="mark floating">MX</div>
+      <div>
+        <h1 style="margin:0">MarketX <span class="small muted">prototype</span></h1>
+        <p class="muted" style="margin:2px 0 0">Modern marketplace UI — Sign in or create account</p>
+      </div>
+    </div>
+
+    <h2>Sell smarter.<br/>Buy faster.</h2>
+    <p class="muted">A beautiful login & signup experience for your marketplace. Clean UI, animations, responsive and accessible.</p>
+
+    <div class="features">
+      <div class="pill">Fast onboarding</div>
+      <div class="pill">Secure auth</div>
+      <div class="pill">Image uploads</div>
+      <div class="pill">Responsive</div>
+    </div>
+
+    <div class="hero-cta">No credit card • Free prototype</div>
+  </div>
+
+  <div class="auth">
+    <div class="tabs" role="tablist">
+      <div class="tab active" data-tab="login">Sign In</div>
+      <div class="tab" data-tab="signup">Sign Up</div>
+    </div>
+
+    <div id="login" class="pane">
+      <form id="loginForm">
+        <div class="field">
+          <input id="loginEmail" type="email" placeholder=" " required />
+          <label for="loginEmail">Email</label>
+        </div>
+        <div class="field">
+          <input id="loginPassword" type="password" placeholder=" " required />
+          <label for="loginPassword">Password</label>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="muted small">Forgot password? <a href="#" id="fakeReset" style="color:inherit;text-decoration:underline">Reset</a></div>
+          <button class="btn" type="submit">Sign In</button>
+        </div>
+
+        <div class="center muted small" style="margin-top:8px">Or continue with</div>
+        <div class="socials">
+          <div class="social">Google</div>
+          <div class="social">Apple</div>
+          <div class="social">Facebook</div>
+        </div>
+      </form>
+    </div>
+
+    <div id="signup" class="pane" style="display:none">
+      <form id="signupForm">
+        <div class="field">
+          <input id="name" type="text" placeholder=" " required />
+          <label for="name">Full name</label>
+        </div>
+        <div class="field">
+          <input id="email" type="email" placeholder=" " required />
+          <label for="email">Email</label>
+        </div>
+        <div class="field">
+          <input id="password" type="password" placeholder=" " required />
+          <label for="password">Password</label>
+        </div>
+
+        <div class="field small">
+          <div class="pw-strength" aria-hidden>
+            <div class="pw-bar" id="pwBar"></div>
+          </div>
+          <div class="muted small" style="margin-top:6px">Password must be 8+ characters with a number & symbol</div>
+        </div>
+
+        <div class="row">
+          <button class="btn" type="submit">Create account</button>
+          <button type="button" class="btn ghost" id="demoFill">Auto-fill</button>
+        </div>
+
+        <div class="center muted small" style="margin-top:8px">By continuing you agree to our <u>Terms</u> & <u>Privacy</u></div>
+      </form>
+    </div>
+
+  </div>
+</div>
+
+  </div>  <script>
+    // Tabs
+    document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      const which = t.getAttribute('data-tab');
+      document.querySelectorAll('.pane').forEach(p => p.style.display = 'none');
+      document.getElementById(which).style.display = 'block';
+    }));
+
+    // Floating label trick: placeholder is a single space " " so :placeholder-shown works
+
+    // Signup: password strength
+    const pw = document.getElementById('password');
+    const pwBar = document.getElementById('pwBar');
+    function strength(val){
+      let score = 0;
+      if(val.length >= 8) score += 1;
+      if(/[0-9]/.test(val)) score += 1;
+      if(/[A-Z]/.test(val)) score += 1;
+      if(/[^A-Za-z0-9]/.test(val)) score += 1;
+      return Math.min(4, score);
+    }
+    if(pw){
+      pw.addEventListener('input', e => {
+        const s = strength(e.target.value);
+        pwBar.style.width = (s/4*100) + '%';
+      })
+    }
+
+    // Form handlers (fake, client-side only)
+    document.getElementById('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const pass = document.getElementById('loginPassword').value;
+      if(!email || !pass){alert('Please fill both fields');return}
+      toast('Signed in successfully — (demo)')
+    })
+
+    document.getElementById('signupForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const pass = document.getElementById('password').value;
+      if(!name || !email || !pass){alert('Complete the form');return}
+      if(pass.length < 8){alert('Password too short');return}
+      toast('Account created — (demo)')
+    })
+
+    document.getElementById('demoFill').addEventListener('click', () => {
+      document.getElementById('name').value = 'Amit Kumar';
+      document.getElementById('email').value = 'amit@example.com';
+      document.getElementById('password').value = 'Demo@1234';
+      document.getElementById('password').dispatchEvent(new Event('input'));
+      toast('Form auto-filled')
+    })
+
+    // Fake reset
+    document.getElementById('fakeReset').addEventListener('click', e => {e.preventDefault();toast('Password reset link sent — (demo)')})
+
+    // tiny toast
+    function toast(msg){
+      const t = document.createElement('div');
+      t.textContent = msg; t.style.position='fixed';t.style.bottom='26px';t.style.left='50%';t.style.transform='translateX(-50%)';t.style.background='rgba(0,0,0,0.6)';t.style.padding='10px 14px';t.style.borderRadius='10px';t.style.color='white';t.style.zIndex=9999;document.body.appendChild(t);
+      setTimeout(()=>{t.style.transition='opacity .3s';t.style.opacity=0;setTimeout(()=>t.remove(),300)},1600);
+    }
+
+    // Accessibility: allow Enter to switch
+    document.addEventListener('keyup', e => { if(e.key === 'Escape'){ document.querySelectorAll('.tab')[0].click(); } });
+
+    // Small improvement: animate hero mark on load
+    window.addEventListener('load', ()=>{
+      document.querySelector('.mark').animate([{transform:'scale(0.92)'},{transform:'scale(1)'}],{duration:700,easing:'cubic-bezier(.2,.8,.2,1)'});
+    })
+  </script></body>
+</html>

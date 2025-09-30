@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us – Ray Cameroon Marketplace</title>
+  <meta name="description" content="Learn about Ray Cameroon Marketplace – our mission, values, and team that power a world-class shopping experience.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #5d54a4;
+      --secondary: #8c7ae6;
+      --accent: #ff9966;
+      --bg: #f4f7f6;
+      --text: #333;
+      --white: #fff;
+      --dark-bg: #1a1a2e;
+      --dark-card: #16213e;
+      --dark-text: #e6e6e6;
+      --dark-border: #30475e;
+    }
+
+    * { 
+      margin: 0; 
+      padding: 0; 
+      box-sizing: border-box; 
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    body.dark-mode {
+      background-color: var(--dark-bg);
+      color: var(--dark-text);
+    }
+
+    /* Theme Toggle */
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: rgba(93, 84, 164, 0.8);
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: white;
+      font-size: 1.2rem;
+      z-index: 1001;
+      transition: all 0.3s ease;
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.1);
+      background: rgba(93, 84, 164, 1);
+    }
+
+    /* Header & Navigation */
+    header {
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      padding: 1rem 5%;
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+
+    body.dark-mode header {
+      background: linear-gradient(to right, #3a326d, #6a5bc5);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    nav a:hover, nav a.active {
+      opacity: 0.9;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after, nav a.active::after {
+      width: 100%;
+    }
+
+    .menu-toggle { 
+      display: none; 
+      font-size: 1.5rem; 
+      cursor: pointer; 
+      color: var(--white);
+    }
+
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 4px;
+      background: var(--accent);
+      z-index: 1001;
+      transition: width 0.3s ease;
+    }
+
+    /* General Section Styling */
+    section { 
+      padding: 80px 20px; 
+      max-width: 1200px; 
+      margin: auto; 
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 40px;
+      color: var(--primary);
+      position: relative;
+    }
+
+    body.dark-mode h2 {
+      color: var(--secondary);
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .intro, .story-content {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 30px auto;
+      font-size: 1.1rem;
+    }
+    
+    .story-content p {
+        margin-bottom: 1.5rem;
+    }
+
+    /* Hero Section with Parallax */
+    .hero {
+      height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(rgba(93, 84, 164, 0.7), rgba(140, 122, 230, 0.7)), 
+                  url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover fixed;
+      color: var(--white);
+      padding: 0 20px;
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      animation: fadeInDown 1s ease;
+    }
+
+    .hero-content p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 0 auto;
+      animation: fadeInUp 1s ease 0.3s both;
+    }
+
+    /* Mission & Values Cards */
+    .mission-values {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body.dark-mode .card {
+      background: var(--dark-card);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .card:hover::before {
+      left: 100%;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+
+    .card i {
+      font-size: 2.5rem;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .card-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Statistics Section */
+    .statistics {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      margin: 50px 0;
+      gap: 30px;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 20px;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    body.dark-mode .stat-number {
+      color: var(--secondary);
+    }
+
+    .stat-label {
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+
+    body.dark-mode .stat-label {
+      color: var(--dark-text);
+    }
+
+    /* Team Section */
+    .team {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .member {
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+    }
+
+    body.dark-mode .member {
+      background: var(--dark-card);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .member:hover { 
+      transform: translateY(-10px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .member img { 
+      width: 100%; 
+      height: 250px; 
+      object-fit: cover; 
+      object-position: top; 
+      transition: transform 0.5s ease;
+    }
+
+    .member:hover img {
+      transform: scale(1.05);
+    }
+
+    .member-info { 
+      padding: 20px; 
+      position: relative;
+    }
+
+    .member-info h3 { 
+      color: var(--primary); 
+      margin-bottom: 8px; 
+    }
+
+    body.dark-mode .member-info h3 {
+      color: var(--secondary);
+    }
+
+    .member-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, rgba(93, 84, 164, 0.9));
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      color: white;
+    }
+
+    .member:hover .member-overlay {
+      opacity: 1;
+    }
+
+    .member-social {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      justify-content: center;
+    }
+
+    .member-social a {
+      color: white;
+      font-size: 1.2rem;
+      transition: transform 0.3s ease;
+    }
+
+    .member-social a:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Testimonials Carousel */
+    .testimonials-container {
+      position: relative;
+      max-width: 800px;
+      margin: 50px auto;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    body.dark-mode .testimonials-container {
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .testimonial-carousel {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+
+    .testimonial {
+      min-width: 100%;
+      padding: 40px;
+      background: var(--white);
+    }
+
+    body.dark-mode .testimonial {
+      background: var(--dark-card);
+    }
+
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+      position: relative;
+      padding-left: 30px;
+    }
+
+    .testimonial-text::before {
+      content: '"';
+      position: absolute;
+      left: 0;
+      top: -10px;
+      font-size: 3rem;
+      color: var(--accent);
+      font-family: Georgia, serif;
+    }
+
+    .testimonial-author {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    body.dark-mode .testimonial-author {
+      color: var(--secondary);
+    }
+
+    .carousel-controls {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+      gap: 10px;
+    }
+
+    .carousel-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ddd;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .carousel-dot.active {
+      background: var(--primary);
+      transform: scale(1.2);
+    }
+
+    /* Timeline Section */
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 50px auto;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--primary);
+      transform: translateX(-50%);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 50px;
+      width: 50%;
+      padding: 20px;
+    }
+
+    .timeline-item:nth-child(odd) {
+      left: 0;
+      text-align: right;
+    }
+
+    .timeline-item:nth-child(even) {
+      left: 50%;
+    }
+
+    .timeline-content {
+      background: var(--white);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    body.dark-mode .timeline-content {
+      background: var(--dark-card);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .timeline-content:hover {
+      transform: translateY(-5px);
+    }
+
+    .timeline-date {
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    body.dark-mode .timeline-date {
+      color: var(--secondary);
+    }
+
+    .timeline-marker {
+      position: absolute;
+      top: 20px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      z-index: 2;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-marker {
+      right: -10px;
+    }
+
+    .timeline-item:nth-child(even) .timeline-marker {
+      left: -10px;
+    }
+
+    /* Newsletter Section */
+    .newsletter {
+      background: linear-gradient(to right, var(--secondary), var(--primary));
+      color: var(--white);
+      text-align: center;
+      padding: 60px 20px;
+      border-radius: 15px;
+      margin-top: 50px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      max-width: 500px;
+      margin: 30px auto 0;
+      gap: 10px;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      padding: 15px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1rem;
+    }
+
+    .newsletter-button {
+      background: var(--accent);
+      color: var(--white);
+      border: none;
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .newsletter-button:hover {
+      background: #ff7f4d;
+    }
+
+    /* Call to Action Section */
+    .cta-section {
+        background: linear-gradient(to right, var(--secondary), var(--primary));
+        color: var(--white);
+        text-align: center;
+        padding: 60px 20px;
+        border-radius: 15px;
+        margin-top: 50px;
+    }
+    .cta-section h2 {
+        color: var(--white);
+        margin-bottom: 20px;
+    }
+    .cta-section h2::after {
+      background: var(--accent);
+    }
+    .cta-button {
+        display: inline-block;
+        background-color: var(--accent);
+        color: var(--white);
+        padding: 15px 35px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        margin-top: 20px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    .cta-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+    .cta-button:hover::before {
+      left: 100%;
+    }
+    .cta-button:hover {
+        background-color: #ff7f4d;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    
+    /* Footer */
+    footer {
+      background: #333;
+      text-align: center;
+      padding: 40px 20px;
+      color: #ccc;
+      margin-top: 60px;
+    }
+    .footer-links {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+    .footer-links a {
+        color: #ccc;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+    .footer-links a:hover {
+        color: var(--accent);
+    }
+    .social-icons {
+        margin-bottom: 20px;
+    }
+    .social-icons a {
+        color: #ccc;
+        font-size: 1.5rem;
+        margin: 0 15px;
+        transition: all 0.3s ease;
+    }
+    .social-icons a:hover {
+        color: var(--accent);
+        transform: translateY(-3px);
+    }
+
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--primary);
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 1000;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      background: var(--secondary);
+      transform: translateY(-3px);
+    }
+
+    /* Team Modal */
+    .team-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .team-modal.active {
+      display: flex;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal-content {
+      background: var(--white);
+      border-radius: 15px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+
+    body.dark-mode .modal-content {
+      background: var(--dark-card);
+      color: var(--dark-text);
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text);
+      z-index: 1;
+    }
+
+    body.dark-mode .close-modal {
+      color: var(--dark-text);
+    }
+
+    .modal-body {
+      display: flex;
+      flex-direction: column;
+      padding: 30px;
+    }
+
+    .modal-image {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 20px;
+      border: 5px solid var(--accent);
+    }
+
+    .modal-info h3 {
+      color: var(--primary);
+      font-size: 1.8rem;
+      margin-bottom: 5px;
+      text-align: center;
+    }
+
+    body.dark-mode .modal-info h3 {
+      color: var(--secondary);
+    }
+
+    .modal-role {
+      color: var(--accent);
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .modal-bio {
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+
+    .modal-social {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .modal-social a {
+      color: var(--primary);
+      font-size: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    body.dark-mode .modal-social a {
+      color: var(--secondary);
+    }
+
+    .modal-social a:hover {
+      color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInDown {
+      from { 
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to { 
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from { 
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to { 
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive Design */
+    @media(max-width: 768px) {
+      .logo { font-size: 1.3rem; }
+      nav ul {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--primary);
+        padding: 1rem 0;
+        text-align: center;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+      }
+      nav ul.active { display: flex; }
+      nav li { margin-bottom: 1rem; }
+      .menu-toggle { display: block; }
+
+      h2 { font-size: 1.8rem; }
+
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero-content p {
+        font-size: 1.1rem;
+      }
+
+      .timeline::before {
+        left: 30px;
+      }
+      
+      .timeline-item {
+        width: 100%;
+        left: 0 !important;
+        padding-left: 60px;
+        text-align: left !important;
+      }
+      
+      .timeline-item:nth-child(odd) .timeline-marker,
+      .timeline-item:nth-child(even) .timeline-marker {
+        left: 20px;
+      }
+
+      .newsletter-form {
+        flex-direction: column;
+      }
+
+      .statistics {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .team {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+    <i class="fas fa-moon"></i>
+  </button>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Back to Top Button -->
+  <div class="back-to-top" id="backToTop">
+    <i class="fas fa-chevron-up"></i>
+  </div>
+
+  <header>
+    <a href="index.html" class="logo">Ray Cameroon Marketplace</a>
+    <nav>
+      <div class="menu-toggle" id="mobile-menu">
+        <i class="fas fa-bars"></i>
+      </div>
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#">Shop</a></li>
+        <li><a href="aboutus.html" class="active">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>About Ray Cameroon</h1>
+      <p>Connecting global sellers with buyers worldwide through innovative e-commerce solutions</p>
+    </div>
+  </section>
+
+  <main>
+    <section id="intro">
+      <div class="intro">
+        <h2>Our Vision</h2>
+        <p>
+          At <strong>Ray Cameroon Marketplace</strong>, we're revolutionizing e-commerce by creating a borderless marketplace where sellers from every corner of the world can connect with buyers seeking unique, authentic products. Our platform combines cutting-edge technology with a deep commitment to community and sustainability.
+        </p>
+      </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section id="statistics">
+      <h2>Our Impact</h2>
+      <div class="statistics">
+        <div class="stat-item">
+          <div class="stat-number" data-count="10000">0</div>
+          <div class="stat-label">Happy Customers</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-count="500">0</div>
+          <div class="stat-label">Trusted Sellers</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-count="50">0</div>
+          <div class="stat-label">Countries Served</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-count="100000">0</div>
+          <div class="stat-label">Products Listed</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="story">
+      <h2>Our Story</h2>
+      <div class="story-content">
+        <p>
+          Ray Cameroon Marketplace began with a simple idea: to break down geographical barriers and create a truly global shopping experience. Our founder, Ray Cameroon, saw a world full of incredible artisans and entrepreneurs who lacked a platform to reach a wider audience. At the same time, he knew shoppers everywhere were searching for unique, authentic products that weren't available in their local markets.
+        </p>
+        <p>
+          Launched in a small office with a big vision, we dedicated ourselves to building a platform that is powerful yet easy to use, secure, and supportive for both sellers and buyers. We focused on creating a community built on trust, where every transaction is transparent and every customer feels valued. Today, we are proud to host thousands of sellers from over 100 countries, offering millions of products to a global customer base.
+        </p>
+      </div>
+
+      <!-- Timeline -->
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <div class="timeline-date">2015</div>
+            <h3>Foundation</h3>
+            <p>Ray Cameroon founded the company with a vision to create a global marketplace.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <div class="timeline-date">2017</div>
+            <h3>First Milestone</h3>
+            <p>Reached 1,000 registered sellers and 10,000 products listed on the platform.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <div class="timeline-date">2019</div>
+            <h3>Global Expansion</h3>
+            <p>Expanded to serve customers in 50 countries across 5 continents.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <div class="timeline-date">2023</div>
+            <h3>Current Status</h3>
+            <p>Now serving over 10,000 customers with 500+ trusted sellers worldwide.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mission">
+      <h2>Our Mission & Values</h2>
+      <div class="mission-values">
+        <div class="card">
+          <div class="card-content">
+            <i class="fas fa-globe"></i>
+            <h3>Global Reach</h3>
+            <p>We empower sellers and buyers across continents, making commerce truly borderless and inclusive.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-content">
+            <i class="fas fa-bolt"></i>
+            <h3>Innovation</h3>
+            <p>Leveraging cutting-edge technology to create a fast, reliable, and intuitive shopping experience.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-content">
+            <i class="fas fa-heart"></i>
+            <h3>Customer First</h3>
+            <p>Your satisfaction drives us. We prioritize transparency, security, and top-notch support at every step.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials">
+      <h2>What Our Community Says</h2>
+      <div class="testimonials-container">
+        <div class="testimonial-carousel">
+          <div class="testimonial">
+            <p class="testimonial-text">Ray Cameroon Marketplace has transformed my small business. I've reached customers from around the world that I never could have accessed otherwise. The platform is intuitive, and the support team is always helpful.</p>
+            <p class="testimonial-author">- Sarah Johnson, Artisan Jewelry Seller</p>
+          </div>
+          <div class="testimonial">
+            <p class="testimonial-text">As a frequent buyer, I appreciate the diversity of products available. I've found unique items here that I can't find anywhere else. The authentication process gives me confidence in my purchases.</p>
+            <p class="testimonial-author">- Michael Chen, Frequent Buyer</p>
+          </div>
+          <div class="testimonial">
+            <p class="testimonial-text">The onboarding process for new sellers was incredibly smooth. The analytics dashboard helps me understand my customers better, and I've seen a 40% increase in sales since joining.</p>
+            <p class="testimonial-author">- Elena Rodriguez, Handmade Crafts Seller</p>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-controls">
+        <div class="carousel-dot active" data-slide="0"></div>
+        <div class="carousel-dot" data-slide="1"></div>
+        <div class="carousel-dot" data-slide="2"></div>
+      </div>
+    </section>
+
+    <section id="team">
+      <h2>Meet Our Team</h2>
+      <div class="team">
+        <div class="member" data-member="1">
+          <img src="https://i.pravatar.cc/300?img=1" alt="Photo of Ray Cameroon, Founder & CEO">
+          <div class="member-info">
+            <h3>Ray Cameroon</h3>
+            <p>Founder & CEO</p>
+          </div>
+          <div class="member-overlay">
+            <h3>Ray Cameroon</h3>
+            <p>Founder & CEO</p>
+            <div class="member-social">
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fas fa-envelope"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="member" data-member="2">
+          <img src="https://i.pravatar.cc/300?img=25" alt="Photo of Sophia Lee, Lead Designer">
+          <div class="member-info">
+            <h3>Sophia Lee</h3>
+            <p>Lead Designer</p>
+          </div>
+          <div class="member-overlay">
+            <h3>Sophia Lee</h3>
+            <p>Lead Designer</p>
+            <div class="member-social">
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fab fa-dribbble"></i></a>
+              <a href="#"><i class="fab fa-behance"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="member" data-member="3">
+          <img src="https://i.pravatar.cc/300?img=14" alt="Photo of Michael Smith, Head of Engineering">
+          <div class="member-info">
+            <h3>Michael Smith</h3>
+            <p>Head of Engineering</p>
+          </div>
+          <div class="member-overlay">
+            <h3>Michael Smith</h3>
+            <p>Head of Engineering</p>
+            <div class="member-social">
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fab fa-github"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+      <h2>Stay Updated</h2>
+      <p>Subscribe to our newsletter for the latest updates, featured sellers, and exclusive offers.</p>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" class="newsletter-input" placeholder="Your email address" required>
+        <button type="submit" class="newsletter-button">Subscribe</button>
+      </form>
+    </section>
+    
+    <section class="cta-section">
+        <h2>Join Our Global Community</h2>
+        <p>Discover unique products from sellers around the world. Your next favorite item is just a click away.</p>
+        <a href="index.html" class="cta-button">Start Shopping</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="social-icons">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+    </div>
+    <ul class="footer-links">
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Blog</a></li>
+    </ul>
+    <p>&copy; 2023 Ray Cameroon Marketplace. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Team Modal -->
+  <div class="team-modal" id="teamModal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeModal">&times;</span>
+      <div class="modal-body">
+        <img src="" alt="" class="modal-image" id="modalImage">
+        <div class="modal-info">
+          <h3 id="modalName"></h3>
+          <p class="modal-role" id="modalRole"></p>
+          <p class="modal-bio" id="modalBio"></p>
+          <div class="modal-social" id="modalSocial"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Theme Toggle
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = themeToggle.querySelector('i');
+      
+      // Check for saved theme or prefer-color-scheme
+      const savedTheme = localStorage.getItem('theme') || 
+                        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      
+      if (savedTheme === 'dark') {
+        document.body.classList.add('dark-mode');
+        themeIcon.classList.remove('fa-moon');
+        themeIcon.classList.add('fa-sun');
+      }
+      
+      themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+        
+        if (document.body.classList.contains('dark-mode')) {
+          themeIcon.classList.remove('fa-moon');
+          themeIcon.classList.add('fa-sun');
+          localStorage.setItem('theme', 'dark');
+        } else {
+          themeIcon.classList.remove('fa-sun');
+          themeIcon.classList.add('fa-moon');
+          localStorage.setItem('theme', 'light');
+        }
+      });
+
+      // Mobile Menu Toggle
+      const menuToggle = document.getElementById('mobile-menu');
+      const navList = document.querySelector('.nav-list');
+      
+      menuToggle.addEventListener('click', () => {
+        navList.classList.toggle('active');
+      });
+      
+      // Close mobile menu when clicking on a link
+      document.querySelectorAll('.nav-list a').forEach(link => {
+        link.addEventListener('click', () => {
+          navList.classList.remove('active');
+        });
+      });
+
+      // Scroll Progress Bar
+      const scrollProgress = document.getElementById('scrollProgress');
+      
+      window.addEventListener('scroll', () => {
+        const windowHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrolled = (window.scrollY / windowHeight) * 100;
+        scrollProgress.style.width = `${scrolled}%`;
+      });
+
+      // Back to Top Button
+      const backToTop = document.getElementById('backToTop');
+      
+      window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 300) {
+          backToTop.classList.add('visible');
+        } else {
+          backToTop.classList.remove('visible');
+        }
+      });
+      
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+
+      // Scroll-triggered Animations
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, observerOptions);
+      
+      // Observe all sections
+      document.querySelectorAll('section').forEach(section => {
+        observer.observe(section);
+      });
+
+      // Statistics Counter Animation
+      const statObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateCounters();
+            statObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.5 });
+      
+      const statisticsSection = document.getElementById('statistics');
+      if (statisticsSection) {
+        statObserver.observe(statisticsSection);
+      }
+      
+      function animateCounters() {
+        const counters = document.querySelectorAll('.stat-number');
+        
+        counters.forEach(counter => {
+          const target = parseInt(counter.getAttribute('data-count'));
+          const duration = 2000; // 2 seconds
+          const step = target / (duration / 16); // 60fps
+          let current = 0;
+          
+          const timer = setInterval(() => {
+            current += step;
+            if (current >= target) {
+              current = target;
+              clearInterval(timer);
+            }
+            counter.textContent = Math.floor(current).toLocaleString();
+          }, 16);
+        });
+      }
+
+      // Testimonials Carousel
+      let currentSlide = 0;
+      const slides = document.querySelectorAll('.testimonial');
+      const dots = document.querySelectorAll('.carousel-dot');
+      const carousel = document.querySelector('.testimonial-carousel');
+      
+      function showSlide(n) {
+        // Reset if at boundaries
+        if (n >= slides.length) n = 0;
+        if (n < 0) n = slides.length - 1;
+        
+        currentSlide = n;
+        carousel.style.transform = `translateX(-${n * 100}%)`;
+        
+        // Update dots
+        dots.forEach((dot, index) => {
+          dot.classList.toggle('active', index === n);
+        });
+      }
+      
+      // Dot click events
+      dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+          showSlide(index);
+        });
+      });
+      
+      // Auto-advance carousel
+      setInterval(() => {
+        showSlide(currentSlide + 1);
+      }, 5000);
+
+      // Team Member Modal
+      const teamModal = document.getElementById('teamModal');
+      const closeModal = document.getElementById('closeModal');
+      const modalImage = document.getElementById('modalImage');
+      const modalName = document.getElementById('modalName');
+      const modalRole = document.getElementById('modalRole');
+      const modalBio = document.getElementById('modalBio');
+      const modalSocial = document.getElementById('modalSocial');
+      
+      // Team member data
+      const teamData = {
+        1: {
+          name: "Ray Cameroon",
+          role: "Founder & CEO",
+          bio: "Ray founded the marketplace with a vision to connect global artisans with customers worldwide. With over 10 years of experience in e-commerce, he leads our strategic direction and innovation initiatives. Ray is passionate about creating economic opportunities for small businesses in developing markets.",
+          image: "https://i.pravatar.cc/400?img=1",
+          social: {
+            linkedin: "#",
+            twitter: "#",
+            email: "ray@example.com"
+          }
+        },
+        2: {
+          name: "Sophia Lee",
+          role: "Lead Designer",
+          bio: "Sophia brings our platform to life with her exceptional design skills. She has a background in UX/UI design and ensures our marketplace is both beautiful and intuitive for all users. Sophia is dedicated to creating inclusive designs that work for people of all abilities and backgrounds.",
+          image: "https://i.pravatar.cc/400?img=25",
+          social: {
+            linkedin: "#",
+            dribbble: "#",
+            behance: "#"
+          }
+        },
+        3: {
+          name: "Michael Smith",
+          role: "Head of Engineering",
+          bio: "Michael leads our technical team in building a robust, scalable platform. With expertise in cloud architecture and security, he ensures our marketplace runs smoothly 24/7. Michael is committed to implementing sustainable technology solutions that minimize our environmental impact.",
+          image: "https://i.pravatar.cc/400?img=14",
+          social: {
+            linkedin: "#",
+            github: "#",
+            twitter: "#"
+          }
+        }
+      };
+      
+      // Open modal when team member is clicked
+      document.querySelectorAll('.member').forEach(member => {
+        member.addEventListener('click', function() {
+          const memberId = this.getAttribute('data-member');
+          
+          if (teamData[memberId]) {
+            const memberData = teamData[memberId];
+            
+            modalImage.src = memberData.image;
+            modalName.textContent = memberData.name;
+            modalRole.textContent = memberData.role;
+            modalBio.textContent = memberData.bio;
+            
+            // Clear and rebuild social links
+            modalSocial.innerHTML = '';
+            for (const [platform, url] of Object.entries(memberData.social)) {
+              const link = document.createElement('a');
+              link.href = url;
+              link.innerHTML = `<i class="fab fa-${platform}"></i>`;
+              link.target = "_blank";
+              modalSocial.appendChild(link);
+            }
+            
+            teamModal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+          }
+        });
+      });
+      
+      // Close modal
+      closeModal.addEventListener('click', () => {
+        teamModal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      });
+      
+      // Close modal when clicking outside
+      window.addEventListener('click', (e) => {
+        if (e.target === teamModal) {
+          teamModal.classList.remove('active');
+          document.body.style.overflow = 'auto';
+        }
+      });
+
+      // Newsletter Form
+      const newsletterForm = document.getElementById('newsletterForm');
+      
+      newsletterForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email = this.querySelector('input').value;
+        
+        // In a real application, you would send this to your server
+        alert(`Thank you for subscribing with ${email}! You'll receive our newsletter soon.`);
+        this.reset();
+      });
+
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          const targetId = this.getAttribute('href');
+          if (targetId === '#') return;
+          
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 80,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
