@@ -1949,22 +1949,66 @@
         init();
 
         function init() {
-            // Show skeleton loaders for a moment to simulate loading
+            // Fetch products from backend API
+            fetchProductsFromAPI();
+            updateCopyrightYear();
+            attachEventListeners();
+            updateAuthUI();
+            showWelcomeNotification();
+            
+            // Show promotional popup after 3 seconds if not shown in this session
             setTimeout(() => {
-                renderProducts(products);
-                updateCopyrightYear();
-                attachEventListeners();
-                updateAuthUI();
-                showWelcomeNotification();
-                
-                // Show promotional popup after 3 seconds if not shown in this session
-                setTimeout(() => {
-                    if (!sessionStorage.getItem('promoShown')) {
-                        openPromoModal();
-                        sessionStorage.setItem('promoShown', 'true');
+                if (!sessionStorage.getItem('promoShown')) {
+                    openPromoModal();
+                    sessionStorage.setItem('promoShown', 'true');
+                }
+            }, 3000);
+        }
+        
+        // --- FETCH PRODUCTS FROM API ---
+        function fetchProductsFromAPI() {
+            const apiUrl = 'http://localhost:5000/api/products';
+            
+            // Show skeleton loaders while fetching
+            fetch(apiUrl)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
                     }
-                }, 3000);
-            }, 1000); // Simulate loading time
+                    return response.json();
+                })
+                .then(data => {
+                    // Clear skeleton loaders
+                    productGrid.innerHTML = '';
+                    
+                    // Loop through each product and create cards
+                    data.forEach(product => {
+                        const card = createProductCard(product);
+                        productGrid.appendChild(card);
+                    });
+                    
+                    showNotification('Products loaded successfully!');
+                })
+                .catch(error => {
+                    console.error('Error fetching products:', error);
+                    
+                    // Clear skeleton loaders
+                    productGrid.innerHTML = '';
+                    
+                    // Show error message to user
+                    productGrid.innerHTML = `
+                        <div style="grid-column: 1/-1; text-align: center; padding: 40px;">
+                            <i class="fas fa-exclamation-circle" style="font-size: 48px; color: var(--error-red); margin-bottom: 20px;"></i>
+                            <h3>Failed to load products</h3>
+                            <p>Could not connect to the server. Please try again later.</p>
+                            <button class="btn btn-primary" onclick="location.reload()" style="margin-top: 20px;">
+                                <i class="fas fa-sync-alt"></i> Retry
+                            </button>
+                        </div>
+                    `;
+                    
+                    showNotification('Failed to load products from server');
+                });
         }
         
         // --- DOM MANIPULATION & RENDERING ---
